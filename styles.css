@@ -1,0 +1,327 @@
+/* Todos os elementos da página */
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* scroll suave na página */
+html { 
+    scroll-behavior: smooth;
+}
+/* fonte principal, espaçamento entre linhas, cor do texto e fundo do site. */
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* barra de navegação */
+.navbar {
+    background-color: #2a2a2a;
+    padding: 12px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+/* organização do conteúdo dentro da barra de navegação */
+.nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 20px;
+}
+/* links individuais */
+.nav-item {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+/* lista de links da navbar */
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/* links  ao passar o mouse por cima */
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateY(-1px);
+}
+/* botão para ir na página inicial */
+.btn-home {
+    background-color: #47392c;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-right: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+/* botão ao passar o mouse por cima */
+.btn-home:hover {
+    background-color: #251a10;
+    color: #fff;
+}
+/* Seção principal do site, capa de cada seção */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin-top: 60px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    background-size: cover;
+    background-position: center;
+}
+/* Imagens de fundo de cada seção */
+#segunda-guerra {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/segunda-guerra-capa.jpg') center/cover no-repeat;
+}
+#stalingrado {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                        url('imagens/batalha-stalingrado.jpg') center/cover;
+}
+
+#midway {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/batalha-de-midway.jpg') center/cover no-repeat;
+}
+
+#alamein {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/batalha-de-alamein.jpg') center/cover no-repeat;
+}
+#resistencia-europa {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/resistencia-europa.jpg') center/cover no-repeat;
+}
+
+#ofensiva-pacifico {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                        url('imagens/ofensiva-aliada.jpg') center/cover;
+}
+#conferencias-paz {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/conferencias-de-paz.jpg') center/cover no-repeat;
+}
+
+#conferencias-paz {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/conferencias-paz.jpg') center/cover no-repeat;
+}
+#holocausto {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/holocausto.jpg') center/cover no-repeat;
+}
+#dia-d {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/dia-d.jpg') center/cover no-repeat;
+}
+#bombas-atomicas {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/bombas-atomicas.jpg') center/cover no-repeat;
+}
+#legado-guerra {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('imagens/legado-guerra.jpg') center/cover no-repeat;
+}
+/* sobreposição da capa */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+/* agrupa o conteúdo que fica sobre a capa e coloca ele na frente do overlay */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+/* estiliza o título da capa */
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+/* estiliza o subtítulo da capa */
+.hero-subtitle {
+    font-size: 3rem;
+    font-weight: normal;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+/* estiliza os botões da capa*/
+.hero-buttons-list {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+/* botão de "voltar ao topo" no final de cada página*/
+/* onde o botão vai aparecer */
+.back-to-top-container {
+    text-align: center;
+    padding: 40px 0;
+    background-color: #f5f5f5;
+}
+/* estiliza o botão */
+.btn-back-to-top {
+    background-color: #555;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+/* estiliza o botão ao passar o mouse por cima */
+.btn-back-to-top:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+/* estiliza os botões que ficam sobre a capa */
+.btn-hero {
+    display: inline-block;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: none;
+}
+/* efeito ao passar o mouse por cima */
+.btn-hero:hover {
+    background-color: #ffffff;
+    color: #000000;
+    transform: translateY(-3px);
+}
+/* estiliza o conteúdo fora da capa/seção principal de cada página */
+.content-section {
+    padding: 80px 40px;
+    background-color: #fff;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* estiliza os textos definidos como h3 */
+.content-section h3 {
+    font-size: 1.8rem;
+    color: #444;
+    margin: 40px 0 20px 0;
+    border-left: 4px solid #47392c;
+    padding-left: 15px;
+}
+/* estiliza os textos definidos como parágrafos */
+.content-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #555;
+    text-align: justify;
+}
+
+/* Formatação para celular */
+
+/* define a estrutura do menu responsivo para celular */
+/* gatilho de abrir e fechar o menu */
+.menu-checkbox {
+    display: none;
+}
+/* ícone para abrir e fechar o menu de hambúrguer */
+.menu-icon {
+    display: none;
+    font-size: 26px;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+}
+/* Aplica os seguintes estilos apenas para telas com largura igual ou menor a 768px (celulares ou tablets) */
+@media (max-width: 768px) {
+/* mostra o botão da navbar */
+.menu-icon {
+    display: block;
+}
+/* formatação para quando o botão do menu for pressionado */
+.menu-checkbox:checked ~ .nav-links {
+    display: flex;
+}
+/* quando o botão de checkbox é pressionado, ele mostra novamente os links da navbar com a configuração abaixo */
+.nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #2a2a2a;
+    padding: 10px 0;
+}
+/* formatação de cada iitem no menu */
+.nav-item {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+}
+}
+
+/* Adaptação da capa para celulares */
+@media (max-width: 768px) {
+/* adaptação da capa para telas menores (de celular) */
+.hero-section {
+    height: auto; 
+    min-height: 100vh; 
+    padding: 100px 20px 60px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* ajusta o tamanho do título */
+.hero-title {
+    font-size: 2.2rem; 
+    line-height: 1.2;
+}
+/* ajusta o tamanho do subtítulo */
+.hero-subtitle {
+    font-size: 1.4rem;
+    margin-top: 10px;
+}
+/* coloca os botões, que antes ficavam lado a lado, em coluna */
+.hero-buttons-list {
+    flex-direction: column;
+    gap: 15px;
+}
+}
